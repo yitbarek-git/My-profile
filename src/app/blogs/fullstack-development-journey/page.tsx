@@ -1,11 +1,23 @@
+import type { Metadata } from "next";
 import SocialActions from "@/components/social-actions";
 import Link from "next/link";
 import Section from "@/components/section";
+import { SITE_URL } from "@/constants";
 
-export const metadata = {
+const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/fullstack-development-journey`;
+
+export const metadata: Metadata = {
   title: "JavaScript: From a Simple Script to the Modern Web",
   description:
     "Explore the history, core fundamentals, and modern full-stack capabilities of JavaScript.",
+  alternates: { canonical: articleUrl },
+  openGraph: {
+    type: "article",
+    url: articleUrl,
+    title: "JavaScript: From a Simple Script to the Modern Web",
+    description:
+      "Explore the history, core fundamentals, and modern full-stack capabilities of JavaScript.",
+  },
 };
 
 const milestones = [
@@ -384,7 +396,7 @@ button.addEventListener("click", () => {
               path forward.
             </p>
           </article>
-          <SocialActions title="My Fullstack Development Journey" />
+          <SocialActions title="JavaScript: From a Simple Script to the Modern Web" />
           {/* Author footer */}
           <footer className="mx-auto mt-16 max-w-3xl border-t border-muted pt-10 md:mt-20">
             <div className="flex items-center gap-5 rounded-2xl border border-muted bg-muted/20 p-6 md:p-8">

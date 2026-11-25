@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 // Load immediately on client without unnecessary loading wrappers if possible,
 // or use a lightweight skeleton.
@@ -19,12 +19,11 @@ function ShimmerLoader() {
 
 export default function MyImage() {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // Prevent layout mismatch during SSR/hydration
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   if (!mounted) {
     return <ShimmerLoader />;
@@ -35,9 +34,7 @@ export default function MyImage() {
   const image = {
     src: isDark ? "image.jpeg" : "me.webp",
     url: isDark ? "image.jpeg" : "me.webp",
-    alt: isDark
-      ? "My cosplay image in dark theme"
-      : "My real image in light theme",
+    alt: isDark ? "Yitbarek K cosplay portrait" : "Yitbarek K portrait",
   };
 
   return (

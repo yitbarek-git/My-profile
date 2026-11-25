@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { SoundProvider } from "@/components/providers/sound-provider";
@@ -32,6 +31,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Yitbarek.K" }],
   creator: "Yitbarek.K",
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: "website",
     url: SITE_URL,

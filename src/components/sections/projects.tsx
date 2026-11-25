@@ -1,4 +1,3 @@
-
 import Card from "../card";
 import Deck from "../deck";
 import Section from "../section";
@@ -11,9 +10,9 @@ export default function ProjectsSection({ id }: { id?: string }) {
     <Section id={id} sectionNumber={2} sectionTitle="Projects">
       <Deck>
         <Card src="/ethiomarket.jpg" alt="Ethiomarket">
-          <h1 className="font-mono font-bold text-base sm:text-2xl">
+          <h3 className="font-mono font-bold text-base sm:text-2xl">
             Ethiomarket
-          </h1>
+          </h3>
           <hr className="my-2" />
           <p className="text-sm sm:text-base">
             A marketplace project focused on connecting users with products
@@ -33,9 +32,9 @@ export default function ProjectsSection({ id }: { id?: string }) {
         </Card>
 
         <Card src="/anchor-solution.jpg" alt="Anchor Solution">
-          <h1 className="font-mono font-bold text-base sm:text-2xl">
+          <h3 className="font-mono font-bold text-base sm:text-2xl">
             Anchor Solution
-          </h1>
+          </h3>
           <hr className="my-2" />
           <p className="text-sm sm:text-base">
             A software development project demonstrating practical
@@ -55,9 +54,9 @@ export default function ProjectsSection({ id }: { id?: string }) {
         </Card>
 
         <Card src="/restaurant-system.jpg" alt="Restaurant System">
-          <h1 className="font-mono font-bold text-base sm:text-2xl">
+          <h3 className="font-mono font-bold text-base sm:text-2xl">
             Restaurant System
-          </h1>
+          </h3>
           <hr className="my-2" />
           <p className="text-sm sm:text-base">
             A restaurant management software project focused on organizing

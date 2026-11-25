@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Section from "@/components/section";
-import Items from "@/components/items";
+import { SITE_URL } from "@/constants";
 
 const posts = [
   {
@@ -41,9 +42,20 @@ const posts = [
   },
 ];
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Blogs",
-  description: "Writing about software development, tools, and learning.",
+  description:
+    "Read Yitbarek.K's articles about software development, JavaScript, Python, AI, and the journey of becoming a developer.",
+  alternates: {
+    canonical: `${SITE_URL.replace(/\/$/, "")}/blogs`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL.replace(/\/$/, "")}/blogs`,
+    title: "Blogs | Yitbarek.K",
+    description:
+      "Articles about software development, JavaScript, Python, AI, and practical learning.",
+  },
 };
 
 export default function BlogsPage() {

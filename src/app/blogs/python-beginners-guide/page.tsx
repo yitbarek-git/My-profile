@@ -1,11 +1,23 @@
+import type { Metadata } from "next";
 import SocialActions from "@/components/social-actions";
 import Link from "next/link";
 import Section from "@/components/section";
+import { SITE_URL } from "@/constants";
 
-export const metadata = {
+const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/python-beginners-guide`;
+
+export const metadata: Metadata = {
   title: "Python Programming: A Beginner's Guide | Yitbarek.K",
   description:
     "Learn Python programming fundamentals, features, syntax, and applications. Includes an Amharic Python tutorial for Ethiopian students and beginners.",
+  alternates: { canonical: articleUrl },
+  openGraph: {
+    type: "article",
+    url: articleUrl,
+    title: "Python Programming: A Beginner's Guide",
+    description:
+      "Learn Python fundamentals and practical applications, including an Amharic tutorial for Ethiopian students.",
+  },
 };
 
 export default function PythonBeginnersGuidePage() {
@@ -23,11 +35,11 @@ export default function PythonBeginnersGuidePage() {
             </p>
 
             <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Python Programming: A Beginner's Guide
+              Python Programming: A Beginner&apos;s Guide
             </h1>
 
             <p className="mt-5 text-lg leading-relaxed text-foreground/70">
-              Discover Python, one of the world's most popular programming
+              Discover Python, one of the world&apos;s most popular programming
               languages, its core features, practical applications, and why it
               is a useful starting point for aspiring developers.
             </p>

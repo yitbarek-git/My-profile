@@ -1,6 +1,23 @@
-
+import type { Metadata } from "next";
 import Section from "@/components/section";
 import GearCard from "@/components/gear-card";
+import { SITE_URL } from "@/constants";
+
+export const metadata: Metadata = {
+  title: "My Gear",
+  description:
+    "Explore the laptop, monitor, keyboard, mouse, and peripherals Yitbarek.K uses for software development and studying.",
+  alternates: {
+    canonical: `${SITE_URL.replace(/\/$/, "")}/gear`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL.replace(/\/$/, "")}/gear`,
+    title: "My Gear | Yitbarek.K",
+    description:
+      "Hardware and peripherals used for coding, web development, and learning.",
+  },
+};
 
 export default function GearPage() {
   const GEAR = [
@@ -52,9 +69,9 @@ export default function GearPage() {
         </h1>
 
         <p className="mb-8 text-lg font-medium text-foreground/80 sm:text-xl">
-          A look at the hardware and peripherals I use for programming,
-          building web applications, learning new technologies, and
-          working on personal projects.
+          A look at the hardware and peripherals I use for programming, building
+          web applications, learning new technologies, and working on personal
+          projects.
         </p>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

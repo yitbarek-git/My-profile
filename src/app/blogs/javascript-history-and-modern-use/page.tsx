@@ -1,11 +1,23 @@
+import type { Metadata } from "next";
 import SocialActions from "@/components/social-actions";
 import Link from "next/link";
 import Section from "@/components/section";
+import { SITE_URL } from "@/constants";
 
-export const metadata = {
+const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/javascript-history-and-modern-use`;
+
+export const metadata: Metadata = {
   title: "JavaScript: From a Simple Script to the Modern Web",
   description:
     "Explore JavaScript's history, evolution, features, modern applications, and role in web development.",
+  alternates: { canonical: articleUrl },
+  openGraph: {
+    type: "article",
+    url: articleUrl,
+    title: "JavaScript: From a Simple Script to the Modern Web",
+    description:
+      "Explore JavaScript's history, evolution, features, modern applications, and role in web development.",
+  },
 };
 
 export default function JavaScriptHistoryPage() {
@@ -102,11 +114,11 @@ export default function JavaScriptHistoryPage() {
               </h3>
 
               <p>
-                JavaScript's growth was uneven during its early years. Different
-                browsers sometimes implemented features differently, making
-                reliable web development challenging. Libraries and frameworks
-                later helped developers manage these differences and build more
-                complex applications.
+                JavaScript&apos;s growth was uneven during its early years.
+                Different browsers sometimes implemented features differently,
+                making reliable web development challenging. Libraries and
+                frameworks later helped developers manage these differences and
+                build more complex applications.
               </p>
 
               <h3 className="mt-6 mb-2 text-xl font-medium">
@@ -142,9 +154,9 @@ export default function JavaScriptHistoryPage() {
 
               <p className="mt-4">
                 In a browser, JavaScript can interact with the Document Object
-                Model (DOM), which represents the page's structure. It can read
-                or change elements, listen for user actions, and communicate
-                with servers.
+                Model (DOM), which represents the page&apos;s structure. It can
+                read or change elements, listen for user actions, and
+                communicate with servers.
               </p>
 
               <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm leading-6">
@@ -261,7 +273,7 @@ button.addEventListener("click", () => {
                 Frameworks such as React Native and Ionic use JavaScript to
                 build mobile applications. Electron allows developers to build
                 desktop applications using web technologies. These tools expand
-                JavaScript's reach beyond traditional websites.
+                JavaScript&apos;s reach beyond traditional websites.
               </p>
 
               <h3 className="mt-6 mb-2 text-xl font-medium">
