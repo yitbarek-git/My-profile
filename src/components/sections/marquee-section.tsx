@@ -8,7 +8,6 @@ const ITEMS = [
   "problem solver",
   "building Aplus Academy",
   "Python developer",
-  "Java programmer",
   "database enthusiast",
   "problem solver",
   "building Aplus Academy",

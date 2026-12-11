@@ -1,10 +1,5 @@
-import {
-  AtSign,
-  GitBranch,
-  Play,
-  Music2,
-} from "lucide-react";
-import { EMAIL, GITHUB_PROFILE } from "@/constants";
+import { AtSign, GitBranch, Link2, Play, Music2 } from "lucide-react";
+import { EMAIL, GITHUB_PROFILE, LINKED_IN_PROFILE } from "@/constants";
 import RollingLink from "../rolling-link";
 import Section from "../section";
 
@@ -20,8 +15,18 @@ const CONTACT_LINKS = [
     icon: GitBranch,
   },
   {
+    href: LINKED_IN_PROFILE,
+    label: "LinkedIn",
+    icon: Link2,
+  },
+  {
     href: "https://www.youtube.com/@aplusacademy1",
-    label: "YouTube",
+    label: "YouTube (My Education Channel for Ethiopian Students)",
+    icon: Play,
+  },
+  {
+    href: "https://www.youtube.com/@yitbarekk",
+    label: "YouTube (personal channel)",
     icon: Play,
   },
   {

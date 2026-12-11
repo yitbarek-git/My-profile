@@ -9,7 +9,7 @@ export default function ProjectsSection({ id }: { id?: string }) {
   return (
     <Section id={id} sectionNumber={2} sectionTitle="Projects">
       <Deck>
-        <Card src="/ethiomarket.jpg" alt="Ethiomarket">
+        <Card src="/ethiomarket.webp" alt="Ethiomarket">
           <h3 className="font-mono font-bold text-base sm:text-2xl">
             Ethiomarket
           </h3>
@@ -31,7 +31,7 @@ export default function ProjectsSection({ id }: { id?: string }) {
           </div>
         </Card>
 
-        <Card src="/anchor-solution.jpg" alt="Anchor Solution">
+        <Card src="/anchor-solution.webp" alt="Anchor Solution">
           <h3 className="font-mono font-bold text-base sm:text-2xl">
             Anchor Solution
           </h3>
@@ -53,7 +53,7 @@ export default function ProjectsSection({ id }: { id?: string }) {
           </div>
         </Card>
 
-        <Card src="/restaurant-system.jpg" alt="Restaurant System">
+        <Card src="/restaurant-system.webp" alt="Restaurant System">
           <h3 className="font-mono font-bold text-base sm:text-2xl">
             Restaurant System
           </h3>

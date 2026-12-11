@@ -33,11 +33,11 @@ const TECH_STACK: { category: TechCategory; items: string[] }[] = [
   },
   {
     category: "Databases",
-    items: ["MySQL", "PostgreSQL"],
+    items: ["MySQL", "sqlite"],
   },
   {
     category: "Tools",
-    items: ["Git", "GitHub", "Visual Studio Code", "Linux"],
+    items: ["Git", "GitHub", "VS Code", "jmeter", "Figma"],
   },
 ];
 
@@ -47,9 +47,9 @@ const JOBS: Job[] = [
     company: "Personal Projects",
     date: "Ongoing",
     description: [
-      "Develop web applications and build features across frontend and backend systems.",
-      "Work with databases and APIs to build practical software solutions.",
-      "Improve programming and software engineering skills through project development.",
+      "Build personal web applications, developing features across the frontend and backend.",
+      "Connect applications to APIs and databases to support their core functionality.",
+      "Strengthen my software development skills by planning, building, and refining projects.",
     ],
   },
 ];

@@ -16,7 +16,7 @@ export default function Footer() {
       alt: "Retro character badge",
     },
     {
-      src: "/88/gameboy.png",
+      src: "/88/gameboy.webp",
       alt: "Game Boy badge",
     },
   ];

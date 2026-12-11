@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     "Web Developer",
     "C++",
     "Python",
-    "Java",
     "JavaScript",
     "TypeScript",
     "MySQL",

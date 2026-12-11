@@ -7,39 +7,35 @@ export function AboutMe({ id }: { id?: string }) {
       <div className="flex flex-col items-center gap-4 mb-4">
         <MyImage />
         <div className="text-center">
-          <h1 className="text-2xl font-bold font-mono">
-            Yitbarek.K
-          </h1>
+          <h1 className="text-2xl font-bold font-mono">Yitbarek.K</h1>
           <p>Full-stack Developer ✧ Software Enthusiast</p>
         </div>
       </div>
 
       <p className="mb-4">
-        Hi! I&apos;m Yitbarek, a full-stack developer focused on building
-        useful, reliable, and well-designed web applications. I&apos;m
-        interested in both frontend development and backend systems,
-        including how applications work with databases and APIs.
+        Hi, I&apos;m Yitbarek. I build full-stack web applications, working
+        across the interface, backend, databases, and APIs. I enjoy taking a
+        practical idea and turning it into something people can use.
       </p>
 
       <p className="mb-4">
-        I&apos;m developing my programming skills in{" "}
+        I use <span className="font-mono">Python</span> for small automation
+        tools, including bots and web scrapers that handle repetitive tasks or
+        gather publicly available information. I also work with{" "}
         <span className="font-mono">C++</span>,{" "}
-        <span className="font-mono">Python</span>, and{" "}
-        <span className="font-mono">Java</span>, while learning to design
-        and work with databases using{" "}
-        <span className="font-mono">MySQL</span>. I also enjoy exploring
-        developer tools and applying what I learn to practical projects.
+        <span className="font-mono">Java</span>, and{" "}
+        <span className="font-mono">MySQL</span>, and keep building my skills
+        through hands-on projects.
       </p>
 
       <p className="mb-8">
-        My goal is to keep improving as a software developer by building
-        projects, strengthening my problem-solving skills, and learning
-        how to turn ideas into working applications.
+        I&apos;m always learning, one project at a time, and looking for
+        clearer, more dependable ways to solve everyday problems with software.
       </p>
 
       <div className="grid grid-cols-3 text-center font-mono">
         <div className="border-r border-t p-4">
-          <p className="text-4xl font-bold">C++</p>
+          <p className="text-4xl font-bold">Python</p>
           <p className="text-sm text-foreground/50">Programming</p>
         </div>
         <div className="p-4 border-t">

@@ -5,6 +5,42 @@ import { SITE_URL } from "@/constants";
 
 const posts = [
   {
+    slug: "python-beginners-guide",
+    title: "Python Programming: A Beginner's Guide",
+    description:
+      "Explore Python fundamentals, practical applications, and programming concepts, with an Amharic tutorial for Ethiopian students.",
+    date: "Oct 29, 2026",
+    readTime: "8 min read",
+    tag: "Python · Amharic",
+  },
+  {
+    slug: "javascript-history-and-modern-use",
+    title: "JavaScript: From a Simple Script to the Modern Web",
+    description:
+      "Explore JavaScript's history, evolution, core capabilities, modern applications, and why it remains one of the most important programming languages.",
+    date: "Oct 25, 2026",
+    readTime: "9 min read",
+    tag: "JavaScript",
+  },
+  {
+    slug: "html-history-and-modern-use",
+    title: "HTML: The Backbone of the Web",
+    description:
+      "Explore HTML's history, evolution, key features, and modern role in web development.",
+    date: "Oct 25, 2026",
+    readTime: "8 min read",
+    tag: "HTML",
+  },
+  {
+    slug: "css-history-and-modern-use",
+    title: "CSS: Styling the Modern Web",
+    description:
+      "Explore CSS's history, evolution, key features, and modern role in web design and layout.",
+    date: "Oct 25, 2026",
+    readTime: "8 min read",
+    tag: "CSS",
+  },
+  {
     slug: "use-ai-dont-get-used-by-ai",
     title: "Use AI, Don’t Get Used by AI",
     description:
@@ -22,41 +58,7 @@ const posts = [
     readTime: "5 min read",
     tag: "Personal Story",
   },
-  {
-    slug: "javascript-history-and-modern-use",
-    title: "JavaScript: From a Simple Script to the Modern Web",
-    description:
-      "Explore JavaScript's history, evolution, core capabilities, modern applications, and why it remains one of the most important programming languages.",
-    date: "Oct 25, 2026",
-    readTime: "9 min read",
-    tag: "JavaScript",
-  },
-  {
-    slug: "python-beginners-guide",
-    title: "Python Programming: A Beginner's Guide",
-    description:
-      "Explore Python fundamentals, practical applications, and programming concepts, with an Amharic tutorial for Ethiopian students.",
-    date: "Oct 29, 2026",
-    readTime: "8 min read",
-    tag: "Python · Amharic",
-  },
 ];
-
-export const metadata: Metadata = {
-  title: "Blogs",
-  description:
-    "Read Yitbarek.K's articles about software development, JavaScript, Python, AI, and the journey of becoming a developer.",
-  alternates: {
-    canonical: `${SITE_URL.replace(/\/$/, "")}/blogs`,
-  },
-  openGraph: {
-    type: "website",
-    url: `${SITE_URL.replace(/\/$/, "")}/blogs`,
-    title: "Blogs | Yitbarek.K",
-    description:
-      "Articles about software development, JavaScript, Python, AI, and practical learning.",
-  },
-};
 
 export default function BlogsPage() {
   return (
