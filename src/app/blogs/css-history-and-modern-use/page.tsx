@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import SocialActions from "@/components/social-actions";
 import Link from "next/link";
 import Section from "@/components/section";
-import { SITE_URL } from "@/constants";
+import { SITE_URL } from "@/data/site";
+import { BlogByline, WrittenBy } from "@/components/blog-author";
 
-const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/css-history-and-modern-use`;
+const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/css-history-and-modern-use/`;
 
 export const metadata: Metadata = {
   title: "CSS: Styling the Modern Web",
@@ -26,7 +27,7 @@ export default function CSSHistoryPage() {
       <Section>
         <article className="mx-auto max-w-3xl">
           <Link href="/blogs" className="text-sm text-blue-600 hover:underline">
-            ← Back to blogs
+            ← Back to writing
           </Link>
 
           <header className="mt-8 mb-12 border-b border-muted pb-8">
@@ -43,9 +44,11 @@ export default function CSSHistoryPage() {
               became a powerful system for layout, motion, and design.
             </p>
 
-            <p className="mt-5 text-sm text-muted-foreground">
-              October 25, 2026 · 8 min read
-            </p>
+            <BlogByline
+              date="October 25, 2026"
+              dateTime="2026-10-25"
+              readTime="8 min read"
+            />
           </header>
 
           <div className="space-y-10 text-base leading-8 text-foreground/85">
@@ -174,7 +177,7 @@ export default function CSSHistoryPage() {
                 the same property. Specificity ranks selectors by importance,
                 and inheritance passes certain properties from parent to child.
                 The box model describes how content, padding, border, and margin
-                combine to define an element's space.
+                combine to define an element&apos;s space.
               </p>
 
               <p className="mt-4">
@@ -417,7 +420,31 @@ export default function CSSHistoryPage() {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-semibold">9. Conclusion</h2>
+              <h2 className="mb-4 text-2xl font-semibold">
+                9. Build an E-commerce Website
+              </h2>
+
+              <p>
+                This e-commerce build is a practical example of styling a
+                multi-page website. Notice how layout, spacing, typography, and
+                responsive rules shape the storefront experience.
+              </p>
+
+              <div className="mt-6 aspect-video overflow-hidden rounded-xl border border-muted">
+                <iframe
+                  className="h-full w-full"
+                  src="https://www.youtube.com/embed/OJylccx7m-w"
+                  title="Building an e-commerce website"
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </section>
+
+            <section>
+              <h2 className="mb-4 text-2xl font-semibold">10. Conclusion</h2>
 
               <p>
                 CSS began as a way to separate presentation from HTML content.
@@ -435,6 +462,7 @@ export default function CSSHistoryPage() {
               </p>
             </section>
             <SocialActions title="CSS: Styling the Modern Web" />
+            <WrittenBy />
             <footer className="border-t border-muted pt-6">
               <p className="text-sm text-foreground/70">
                 Keep learning. Keep building. Understand the code you write.
@@ -444,7 +472,7 @@ export default function CSSHistoryPage() {
                 href="/blogs"
                 className="mt-5 inline-block font-medium text-blue-600 hover:underline"
               >
-                ← Explore more articles
+                ← More articles
               </Link>
             </footer>
           </div>

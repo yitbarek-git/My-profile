@@ -1,14 +1,13 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 type FeaturedProjectItemProps = {
   name: string;
   description: string;
   src: string;
   alt: string;
-  googlePlayUrl?: string;
+  repositoryUrl?: string;
 };
 
 export default function FeaturedProjectItem({
@@ -16,7 +15,7 @@ export default function FeaturedProjectItem({
   description,
   src,
   alt,
-  googlePlayUrl,
+  repositoryUrl,
 }: FeaturedProjectItemProps) {
   return (
     <article className="flex w-full flex-col gap-2 py-4">
@@ -29,20 +28,15 @@ export default function FeaturedProjectItem({
             {name}
           </h2>
           <p className="text-xs sm:text-base">{description}</p>
-          {googlePlayUrl && (
+          {repositoryUrl && (
             <Link
-              href={googlePlayUrl}
+              href={repositoryUrl}
               target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-block"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-1 font-mono text-sm text-primary hover:underline"
             >
-              <Image
-                src="/google-play-button.webp"
-                alt="get it on github"
-                width={189}
-                height={56}
-                className="h-14 w-auto"
-              />
+              View source on GitHub
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           )}
         </div>

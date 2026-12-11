@@ -12,7 +12,7 @@ const links = [
   { href: "/#projects", label: "Projects" },
   { href: "/#contact", label: "Contact" },
   { href: "/gear", label: "My Gear" },
-  { href: "/blogs", label: "Blogs" },
+  { href: "/blogs", label: "Blog & Writing" },
 ];
 
 function ToggleButton({

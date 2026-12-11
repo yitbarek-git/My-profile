@@ -1,52 +1,36 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("Home page", () => {
-  test.beforeEach(async ({ page }) => {
+test.describe("Navigation", () => {
+  test("desktop links reach the projects and writing pages", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
-  });
 
-  test("renders identity and main sections", async ({ page }) => {
+    await page.getByRole("link", { name: "Projects", exact: true }).click();
+    await expect(page).toHaveURL(/#projects$/);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const writingLink = page.getByRole("link", {
+      name: "Blog & Writing",
+      exact: true,
+    });
+    await expect(writingLink).toBeVisible();
+    await writingLink.click();
+    await expect(page).toHaveURL(/\/blogs\/$/);
     await expect(
-      page.getByRole("heading", { name: /Yitbarek/i }).first(),
-    ).toBeVisible();
-
-    for (const section of [
-      "about",
-      "projects",
-      "experience",
-      "contact",
-    ]) {
-      await expect(page.locator(`#${section}`)).toBeVisible();
-    }
-  });
-
-  test("renders customized project cards", async ({ page }) => {
-    const projects = page.locator("#projects");
-
-    for (const name of [
-      "Ethiomarket",
-      "Anchor Solution",
-      "Restaurant System",
-    ]) {
-      await expect(
-        projects.getByText(name, { exact: false }).first(),
-      ).toBeVisible();
-    }
-  });
-
-  test("renders the marquee section", async ({ page }) => {
-    await expect(
-      page.getByText("full-stack developer", { exact: true }).first(),
-    ).toBeVisible();
-
-    await expect(
-      page.getByText("Python developer", { exact: true }).first(),
+      page.getByRole("heading", { name: "Blog & Writing" }),
     ).toBeVisible();
   });
 
-  test("does not display the original template identity", async ({ page }) => {
-    await expect(
-      page.getByRole("heading", { name: "Yitbarek.K" }),
-    ).toHaveCount(0);
+  test("mobile menu opens and navigates to gear", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const menu = page.getByRole("dialog", { name: "Menu" });
+    await expect(menu).toBeVisible();
+    await menu.getByRole("link", { name: "My Gear" }).click();
+
+    await expect(page).toHaveURL(/\/gear\/$/);
+    await expect(page.getByRole("heading", { name: "My Gear" })).toBeVisible();
   });
 });

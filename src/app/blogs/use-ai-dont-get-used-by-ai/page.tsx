@@ -1,11 +1,11 @@
 import SocialActions from "@/components/social-actions";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
-import { SITE_URL } from "@/constants";
+import { SITE_URL } from "@/data/site";
 import RollingLink from "@/components/rolling-link";
+import { BlogByline, WrittenBy } from "@/components/blog-author";
 
-const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/use-ai-dont-get-used-by-ai`;
+const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/use-ai-dont-get-used-by-ai/`;
 
 const title = "Use AI, Don’t Get Used by AI";
 const description =
@@ -36,7 +36,7 @@ export default function BlogPostPage() {
             href="/blogs"
             className="transition-colors hover:text-primary"
           >
-            Go back
+            Back to writing
           </RollingLink>
         </div>
 
@@ -54,22 +54,11 @@ export default function BlogPostPage() {
             {description}
           </p>
 
-          <div className="mt-8 flex items-center gap-3 text-sm text-foreground/70">
-            <Image
-              src="/me.webp"
-              alt="Yitbarek K"
-              width={32}
-              height={32}
-              className="h-8 w-8 rounded-full object-cover ring-2 ring-foreground/10"
-            />
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-medium text-foreground">Yitbarek K</span>
-              <span className="text-foreground/40">•</span>
-              <time dateTime="2026-09-25">September 25, 2026</time>
-              <span className="text-foreground/40">•</span>
-              <span>4 min read</span>
-            </div>
-          </div>
+          <BlogByline
+            date="September 25, 2026"
+            dateTime="2026-09-25"
+            readTime="4 min read"
+          />
         </header>
 
         {/* Body */}
@@ -163,26 +152,7 @@ export default function BlogPostPage() {
           </p>
         </div>
         <SocialActions title="Use AI, Don’t Get Used by AI" />
-        {/* Author footer */}
-        <footer className="mt-20 md:mt-28 max-w-2xl mx-auto pt-10 border-t border-foreground/15">
-          <div className="flex items-center gap-4">
-            <Image
-              src="/me.webp"
-              alt="Yitbarek K"
-              width={48}
-              height={48}
-              className="h-12 w-12 rounded-full object-cover ring-2 ring-foreground/10"
-            />
-            <div>
-              <p className="text-xs text-foreground/60 uppercase tracking-[0.15em] font-semibold">
-                Written by
-              </p>
-              <p className="text-lg font-semibold text-foreground mt-0.5">
-                Yitbarek K
-              </p>
-            </div>
-          </div>
-        </footer>
+        <WrittenBy />
       </article>
     </main>
   );

@@ -4,10 +4,9 @@ import { motion } from "motion/react";
 import StackIcon, { type IconName } from "tech-stack-icons";
 
 const TECH_ICON_NAMES: Record<string, IconName> = {
-  // Existing mappings...
   "Node.js": "nodejs",
   React: "react",
-  NextJS: "nextjs",
+  "Next.js": "nextjs",
   JavaScript: "js",
   TypeScript: "typescript",
   Java: "java",

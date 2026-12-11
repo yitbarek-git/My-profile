@@ -1,6 +1,6 @@
 "use client";
 
-import { GITHUB_PROFILE } from "@/constants";
+import { GITHUB_PROFILE } from "@/data/social-links";
 import Section from "../section";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,7 +12,7 @@ export default function Contributions() {
   const { play } = useSound();
 
   return (
-    <Section id="github" sectionNumber={5} sectionTitle="contributions">
+    <Section id="github" sectionNumber={5} sectionTitle="GitHub Contributions">
       <Link
         href={GITHUB_PROFILE}
         aria-label="View my GitHub profile"

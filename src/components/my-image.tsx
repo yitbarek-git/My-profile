@@ -3,6 +3,7 @@
 import { useTheme } from "next-themes";
 import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
+import { publicAsset } from "@/data/site";
 
 const DitherReveal = dynamic(
   () => import("./dither-image-reveal").then((mod) => mod.DitherReveal),
@@ -11,7 +12,7 @@ const DitherReveal = dynamic(
 
 function ShimmerLoader() {
   return (
-    <div className="h-[320px] w-[320px] animate-pulse rounded-lg bg-gray-200 dark:bg-gray-800" />
+    <div className="aspect-square w-full max-w-[320px] animate-pulse rounded-lg bg-gray-200 dark:bg-gray-800" />
   );
 }
 
@@ -28,17 +29,18 @@ export default function MyImage() {
   }
 
   const isDark = resolvedTheme === "dark";
+  const imageUrl = publicAsset(isDark ? "/image.webp" : "/me.webp");
   const image = {
-    src: isDark ? "image.webp" : "me.webp",
-    url: isDark ? "image.webp" : "me.webp",
+    src: imageUrl,
+    url: imageUrl,
     alt: isDark ? "Yitbarek K cosplay portrait" : "Yitbarek K portrait",
   };
 
   return (
-    <div className="h-[320px] w-[320px] overflow-hidden rounded-lg">
+    <div className="aspect-square w-full max-w-[320px] overflow-hidden rounded-lg">
       <DitherReveal
         image={image}
-        style={{ height: 320, width: 320 }}
+        style={{ height: "100%", width: "100%" }}
         color1={isDark ? "#123223" : "#0e0e0e"}
         color2={isDark ? "#bc84f8" : "#ffffff"}
       />

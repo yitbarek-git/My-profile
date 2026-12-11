@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/constants";
+import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Explore Yitbarek.K's selected web development and software projects, including Ethiomarket, Anchor Solution, and a C++ restaurant system.",
+    "Explore personal projects by Yitbarek.K, including the Ethiomarket web marketplace, Anchor Solution learning platform, and a C++ restaurant management system.",
   alternates: {
-    canonical: `${SITE_URL.replace(/\/$/, "")}/projects`,
+    canonical: `${SITE_URL.replace(/\/$/, "")}/projects/`,
   },
   openGraph: {
     type: "website",
-    url: `${SITE_URL.replace(/\/$/, "")}/projects`,
+    url: `${SITE_URL.replace(/\/$/, "")}/projects/`,
     title: "Projects | Yitbarek.K",
     description:
-      "Selected web development and software projects by Yitbarek.K.",
+      "Personal web development and software projects by Yitbarek.K.",
   },
 };
 

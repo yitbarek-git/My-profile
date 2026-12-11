@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import Section from "@/components/section";
 import GearCard from "@/components/gear-card";
-import { SITE_URL } from "@/constants";
+import { publicAsset, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "My Gear",
   description:
-    "Explore the laptop, monitor, keyboard, mouse, and peripherals Yitbarek.K uses for software development and studying.",
+    "A look at the laptop, monitor, keyboards, mouse, and peripherals Yitbarek.K uses while building software and creating technology content.",
   alternates: {
-    canonical: `${SITE_URL.replace(/\/$/, "")}/gear`,
+    canonical: `${SITE_URL.replace(/\/$/, "")}/gear/`,
   },
   openGraph: {
     type: "website",
-    url: `${SITE_URL.replace(/\/$/, "")}/gear`,
+    url: `${SITE_URL.replace(/\/$/, "")}/gear/`,
     title: "My Gear | Yitbarek.K",
     description:
-      "Hardware and peripherals used for coding, web development, and learning.",
+      "The hardware and peripherals Yitbarek.K uses for software projects, study, and content creation.",
   },
 };
 
@@ -25,39 +25,38 @@ export default function GearPage() {
       name: "Personal Laptop",
       description:
         "My daily driver for coding, building web applications, studying programming, and working on personal projects.",
-      src: "pc.webp",
+      src: publicAsset("/pc.webp"),
       loading: "eager" as const,
     },
     {
       name: "UGREEN Uno 6-in-1 Hub (Violet)",
       description:
         "A compact USB hub that keeps my workspace connected and makes it easier to work with multiple peripherals.",
-      src: "ugreen.webp",
+      src: publicAsset("/ugreen.webp"),
     },
     {
       name: "ASUS TUF VG279QE5A",
       description:
         "My 27-inch Full HD monitor for a more comfortable coding workspace, multitasking, and reviewing projects.",
-      src: "monitor.webp",
+      src: publicAsset("/monitor.webp"),
     },
     {
       name: "Gen 75 Elecfox Keyboard",
       description:
         "My main typing keyboard for writing code, working on projects, and everyday computer use.",
-      src: "keyboard.webp",
+      src: publicAsset("/keyboard.webp"),
     },
     {
       name: "Rakk Alti Mouse",
       description:
         "My everyday mouse for navigating applications, managing files, and working efficiently.",
-      src: "mouse.webp",
+      src: publicAsset("/mouse.webp"),
     },
     {
       name: "Hand-built 60% Ortholinear Keyboard",
       description:
         "A custom ortholinear keyboard I built myself. Its compact layout makes it a unique part of my setup, and I may share the build process in the future.",
-      src: "custom_keeb.webp",
-      loading: "eager" as const,
+      src: publicAsset("/custom_keeb.webp"),
     },
   ];
 
@@ -69,9 +68,8 @@ export default function GearPage() {
         </h1>
 
         <p className="mb-8 text-lg font-medium text-foreground/80 sm:text-xl">
-          A look at the hardware and peripherals I use for programming, building
-          web applications, learning new technologies, and working on personal
-          projects.
+          The setup I use for programming, personal software projects, study,
+          and creating technology content.
         </p>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

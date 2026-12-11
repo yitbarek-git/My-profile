@@ -37,17 +37,17 @@ test.describe("Home page", () => {
 
   test("renders the marquee section", async ({ page }) => {
     await expect(
-      page.getByText("full-stack developer", { exact: true }).first(),
+      page.getByText("junior full-stack developer", { exact: true }).first(),
     ).toBeVisible();
 
     await expect(
-      page.getByText("Python developer", { exact: true }).first(),
+      page.getByText("Python automation & bots", { exact: true }).first(),
     ).toBeVisible();
   });
 
-  test("does not display the original template identity", async ({ page }) => {
+  test("shows the portfolio owner's identity", async ({ page }) => {
     await expect(
       page.getByRole("heading", { name: "Yitbarek.K" }),
-    ).toHaveCount(0);
+    ).toBeVisible();
   });
 });

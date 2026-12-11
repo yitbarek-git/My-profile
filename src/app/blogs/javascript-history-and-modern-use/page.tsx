@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import SocialActions from "@/components/social-actions";
 import Link from "next/link";
 import Section from "@/components/section";
-import { SITE_URL } from "@/constants";
+import { SITE_URL } from "@/data/site";
+import { BlogByline, WrittenBy } from "@/components/blog-author";
 
-const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/javascript-history-and-modern-use`;
+const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/javascript-history-and-modern-use/`;
 
 export const metadata: Metadata = {
   title: "JavaScript: From a Simple Script to the Modern Web",
@@ -26,7 +27,7 @@ export default function JavaScriptHistoryPage() {
       <Section>
         <article className="mx-auto max-w-3xl">
           <Link href="/blogs" className="text-sm text-blue-600 hover:underline">
-            ← Back to blogs
+            ← Back to writing
           </Link>
 
           <header className="mt-8 mb-12 border-b border-muted pb-8">
@@ -44,9 +45,11 @@ export default function JavaScriptHistoryPage() {
               tools, and more.
             </p>
 
-            <p className="mt-5 text-sm text-muted-foreground">
-              October 25, 2026 · 9 min read
-            </p>
+            <BlogByline
+              date="October 25, 2026"
+              dateTime="2026-10-25"
+              readTime="9 min read"
+            />
           </header>
 
           <div className="space-y-10 text-base leading-8 text-foreground/85">
@@ -440,6 +443,7 @@ button.addEventListener("click", () => {
               </p>
             </section>
             <SocialActions title="JavaScript: From a Simple Script to the Modern Web" />
+            <WrittenBy />
             <footer className="border-t border-muted pt-6">
               <p className="text-sm text-foreground/70">
                 Keep learning. Keep building. Understand the code you write.
@@ -449,7 +453,7 @@ button.addEventListener("click", () => {
                 href="/blogs"
                 className="mt-5 inline-block font-medium text-blue-600 hover:underline"
               >
-                ← Explore more articles
+                ← More articles
               </Link>
             </footer>
           </div>

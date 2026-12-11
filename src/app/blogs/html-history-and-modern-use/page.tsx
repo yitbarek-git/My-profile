@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import SocialActions from "@/components/social-actions";
 import Link from "next/link";
 import Section from "@/components/section";
-import { SITE_URL } from "@/constants";
+import { SITE_URL } from "@/data/site";
+import { BlogByline, WrittenBy } from "@/components/blog-author";
 
-const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/html-history-and-modern-use`;
+const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/html-history-and-modern-use/`;
 
 export const metadata: Metadata = {
   title: "HTML: The Backbone of the Web",
@@ -26,7 +27,7 @@ export default function HTMLHistoryPage() {
       <Section>
         <article className="mx-auto max-w-3xl">
           <Link href="/blogs" className="text-sm text-blue-600 hover:underline">
-            ← Back to blogs
+            ← Back to writing
           </Link>
 
           <header className="mt-8 mb-12 border-b border-muted pb-8">
@@ -43,9 +44,11 @@ export default function HTMLHistoryPage() {
               structural foundation of every page on the web.
             </p>
 
-            <p className="mt-5 text-sm text-muted-foreground">
-              October 25, 2026 · 8 min read
-            </p>
+            <BlogByline
+              date="October 25, 2026"
+              dateTime="2026-10-25"
+              readTime="8 min read"
+            />
           </header>
 
           <div className="space-y-10 text-base leading-8 text-foreground/85">
@@ -390,7 +393,32 @@ export default function HTMLHistoryPage() {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-semibold">9. Conclusion</h2>
+              <h2 className="mb-4 text-2xl font-semibold">
+                9. Build a Portfolio Website
+              </h2>
+
+              <p>
+                Follow this portfolio build to see how HTML structure comes
+                together in a complete website. Pay attention to how the page
+                content is grouped into sections and how headings organize the
+                information.
+              </p>
+
+              <div className="mt-6 aspect-video overflow-hidden rounded-xl border border-muted">
+                <iframe
+                  className="h-full w-full"
+                  src="https://www.youtube.com/embed/4GGDFfJa-48"
+                  title="Building a portfolio website"
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </section>
+
+            <section>
+              <h2 className="mb-4 text-2xl font-semibold">10. Conclusion</h2>
 
               <p>
                 HTML began as a modest markup language for sharing scientific
@@ -408,6 +436,7 @@ export default function HTMLHistoryPage() {
               </p>
             </section>
             <SocialActions title="HTML: The Backbone of the Web" />
+            <WrittenBy />
             <footer className="border-t border-muted pt-6">
               <p className="text-sm text-foreground/70">
                 Keep learning. Keep building. Understand the code you write.
@@ -417,7 +446,7 @@ export default function HTMLHistoryPage() {
                 href="/blogs"
                 className="mt-5 inline-block font-medium text-blue-600 hover:underline"
               >
-                ← Explore more articles
+                ← More articles
               </Link>
             </footer>
           </div>

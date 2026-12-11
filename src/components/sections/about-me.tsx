@@ -8,7 +8,7 @@ export function AboutMe({ id }: { id?: string }) {
         <MyImage />
         <div className="text-center">
           <h1 className="text-2xl font-bold font-mono">Yitbarek.K</h1>
-          <p>Full-stack Developer ✧ Software Enthusiast</p>
+          <p>Junior Full-stack Developer · Technology & Education Creator</p>
         </div>
       </div>
 
@@ -29,8 +29,10 @@ export function AboutMe({ id }: { id?: string }) {
       </p>
 
       <p className="mb-8">
-        I&apos;m always learning, one project at a time, and looking for
-        clearer, more dependable ways to solve everyday problems with software.
+        Alongside building software, I create programming and technology
+        content about AI, digital skills, and learning. I&apos;m open to
+        development projects and collaboration, and I enjoy making useful
+        ideas easier to understand and put into practice.
       </p>
 
       <div className="grid grid-cols-3 text-center font-mono">

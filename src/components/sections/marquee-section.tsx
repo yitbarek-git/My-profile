@@ -3,17 +3,13 @@
 import { motion } from "motion/react";
 
 const ITEMS = [
-  "full-stack developer",
-  "web developer",
-  "problem solver",
-  "building Aplus Academy",
-  "Python developer",
-  "database enthusiast",
-  "problem solver",
-  "building Aplus Academy",
-  "full-stack developer",
-  "web developer",
-  "database enthusiast",
+  "junior full-stack developer",
+  "practical web applications",
+  "Python automation & bots",
+  "C++ systems projects",
+  "programming educator",
+  "technology content creator",
+  "AI, digital skills & learning",
 ];
 
 export default function MarqueeSection() {

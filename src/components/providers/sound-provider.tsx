@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { publicAsset } from "@/data/site";
 
 /**
  * Available sound effects. Drop the matching files into /public/sounds/:
@@ -17,10 +18,10 @@ import {
 export type SoundName = "click" | "open" | "close" | "hover";
 
 const SOUND_SRC: Record<SoundName, string> = {
-  click: "/sounds/click.mp3",
-  open: "/sounds/open.mp3",
-  close: "/sounds/close.mp3",
-  hover: "/sounds/hover.mp3",
+  click: publicAsset("/sounds/click.mp3"),
+  open: publicAsset("/sounds/open.mp3"),
+  close: publicAsset("/sounds/close.mp3"),
+  hover: publicAsset("/sounds/hover.mp3"),
 };
 
 type SoundContextValue = {
@@ -37,10 +38,10 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   const cache = useRef<Partial<Record<SoundName, HTMLAudioElement>>>({});
 
   useEffect(() => {
-    // Preload on the client only.
+    // Create players on the client, but defer audio downloads until playback.
     (Object.keys(SOUND_SRC) as SoundName[]).forEach((name) => {
       const audio = new Audio(SOUND_SRC[name]);
-      audio.preload = "auto";
+      audio.preload = "none";
       audio.volume = 0.4;
       cache.current[name] = audio;
     });

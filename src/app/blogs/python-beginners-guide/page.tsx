@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import SocialActions from "@/components/social-actions";
 import Link from "next/link";
 import Section from "@/components/section";
-import { SITE_URL } from "@/constants";
+import { SITE_URL } from "@/data/site";
+import { BlogByline, WrittenBy } from "@/components/blog-author";
 
-const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/python-beginners-guide`;
+const articleUrl = `${SITE_URL.replace(/\/$/, "")}/blogs/python-beginners-guide/`;
 
 export const metadata: Metadata = {
   title: "Python Programming: A Beginner's Guide | Yitbarek.K",
@@ -26,7 +27,7 @@ export default function PythonBeginnersGuidePage() {
       <Section>
         <article className="mx-auto max-w-3xl">
           <Link href="/blogs" className="text-sm text-blue-600 hover:underline">
-            ← Back to blogs
+            ← Back to writing
           </Link>
 
           <header className="mt-8 mb-12 border-b border-muted pb-8">
@@ -44,9 +45,11 @@ export default function PythonBeginnersGuidePage() {
               is a useful starting point for aspiring developers.
             </p>
 
-            <p className="mt-5 text-sm text-muted-foreground">
-              October 29, 2026 · 8 min read
-            </p>
+            <BlogByline
+              date="October 29, 2026"
+              dateTime="2026-10-29"
+              readTime="8 min read"
+            />
           </header>
 
           <div className="space-y-10 text-base leading-8 text-foreground/85">
@@ -100,7 +103,7 @@ export default function PythonBeginnersGuidePage() {
               <div className="mt-6 aspect-video overflow-hidden rounded-xl border border-muted">
                 <iframe
                   className="h-full w-full"
-                  src="https://youtu.be/YjSlnZJs4mk?si=1zZtTe1XwkayXR6R"
+                  src="https://www.youtube.com/embed/5jKPBQxcPLY"
                   title="Python Programming in Amharic - Part 1"
                   loading="lazy"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -424,6 +427,7 @@ print("Next year you will be", age + 1)`}
             </section>
 
             <SocialActions title="Python Programming: A Beginner's Guide" />
+            <WrittenBy />
 
             <footer className="border-t border-muted pt-6">
               <p className="text-sm text-foreground/70">
@@ -435,7 +439,7 @@ print("Next year you will be", age + 1)`}
                 href="/blogs"
                 className="mt-5 inline-block font-medium text-blue-600 hover:underline"
               >
-                ← Explore more articles
+                ← More articles
               </Link>
             </footer>
           </div>

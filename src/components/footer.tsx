@@ -1,5 +1,6 @@
 
 import Image from "next/image";
+import { publicAsset } from "@/data/site";
 
 export default function Footer() {
   const images = [
@@ -27,7 +28,7 @@ export default function Footer() {
         {images.map((image) => (
           <Image
             key={image.src}
-            src={image.src}
+          src={publicAsset(image.src)}
             alt={image.alt}
             width={88}
             height={31}

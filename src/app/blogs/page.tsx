@@ -1,15 +1,52 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Section from "@/components/section";
-import { SITE_URL } from "@/constants";
+import { SITE_URL } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: "Blog & Writing",
+  description:
+    "Programming guides and practical notes by Yitbarek.K on software development, Python, C++, AI, digital skills, and learning.",
+  alternates: {
+    canonical: `${SITE_URL.replace(/\/$/, "")}/blogs/`,
+  },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL.replace(/\/$/, "")}/blogs/`,
+    title: "Blog & Writing | Yitbarek.K",
+    description:
+      "Programming guides and practical notes on software development, Python, C++, AI, and learning.",
+  },
+};
 
 const posts = [
+  {
+    slug: "git-and-github-guide",
+    title: "Git and GitHub: A Practical Beginner's Guide",
+    description:
+      "Learn the everyday Git workflow and how GitHub supports remote repositories and collaboration.",
+    date: "Dec 11, 2026",
+    dateTime: "2026-12-11",
+    readTime: "9 min read",
+    tag: "Git · GitHub",
+  },
+  {
+    slug: "cpp-beginners-guide",
+    title: "C++ Programming: A Beginner's Guide",
+    description:
+      "A practical introduction to C++ fundamentals, functions, classes, and beginner project ideas, with three video lessons.",
+    date: "Dec 11, 2026",
+    dateTime: "2026-12-11",
+    readTime: "9 min read",
+    tag: "C++",
+  },
   {
     slug: "python-beginners-guide",
     title: "Python Programming: A Beginner's Guide",
     description:
-      "Explore Python fundamentals, practical applications, and programming concepts, with an Amharic tutorial for Ethiopian students.",
+      "A beginner-friendly introduction to Python fundamentals, everyday uses, and a tutorial in Amharic.",
     date: "Oct 29, 2026",
+    dateTime: "2026-10-29",
     readTime: "8 min read",
     tag: "Python · Amharic",
   },
@@ -17,8 +54,9 @@ const posts = [
     slug: "javascript-history-and-modern-use",
     title: "JavaScript: From a Simple Script to the Modern Web",
     description:
-      "Explore JavaScript's history, evolution, core capabilities, modern applications, and why it remains one of the most important programming languages.",
+      "A practical overview of JavaScript, from its early history to its role in modern web development.",
     date: "Oct 25, 2026",
+    dateTime: "2026-10-25",
     readTime: "9 min read",
     tag: "JavaScript",
   },
@@ -26,8 +64,9 @@ const posts = [
     slug: "html-history-and-modern-use",
     title: "HTML: The Backbone of the Web",
     description:
-      "Explore HTML's history, evolution, key features, and modern role in web development.",
+      "An introduction to HTML's development and its role in structuring pages on the web.",
     date: "Oct 25, 2026",
+    dateTime: "2026-10-25",
     readTime: "8 min read",
     tag: "HTML",
   },
@@ -35,8 +74,9 @@ const posts = [
     slug: "css-history-and-modern-use",
     title: "CSS: Styling the Modern Web",
     description:
-      "Explore CSS's history, evolution, key features, and modern role in web design and layout.",
+      "A guide to how CSS evolved and how it shapes modern web layouts and visual design.",
     date: "Oct 25, 2026",
+    dateTime: "2026-10-25",
     readTime: "8 min read",
     tag: "CSS",
   },
@@ -44,19 +84,11 @@ const posts = [
     slug: "use-ai-dont-get-used-by-ai",
     title: "Use AI, Don’t Get Used by AI",
     description:
-      "A reminder that the real value of AI in development comes from using it to learn, not from outsourcing our thinking.",
+      "A personal perspective on using AI as a learning and development aid while staying engaged in the work.",
     date: "Oct 19, 2026",
+    dateTime: "2026-10-19",
     readTime: "4 min read",
     tag: "Perspective",
-  },
-  {
-    slug: "fullstack-development-journey",
-    title: "My Fullstack Development Journey",
-    description:
-      "How I went from writing my first line of code to building full end-to-end applications — the wins, the walls, and what I'd tell my past self.",
-    date: "Oct 19, 2026",
-    readTime: "5 min read",
-    tag: "Personal Story",
   },
 ];
 
@@ -67,14 +99,14 @@ export default function BlogsPage() {
         {/* Header */}
         <header className="mb-14 md:mb-20 pb-10 border-b border-muted">
           <p className="text-sm font-medium uppercase tracking-[0.15em] text-blue-600 mb-4">
-            Writing · Notes
+            Programming · Technology · Learning
           </p>
           <h1 className="font-mono text-4xl md:text-5xl font-medium tracking-tight">
-            Blogs
+            Blog & Writing
           </h1>
           <p className="mt-5 text-lg md:text-xl text-foreground/70 leading-relaxed max-w-xl">
-            Writing about software development, tools, and learning — the
-            thinking behind the code.
+            I share practical guides and personal notes on programming, AI,
+            digital skills, and learning as I build software.
           </p>
         </header>
 
@@ -83,7 +115,7 @@ export default function BlogsPage() {
           {posts.map((post) => (
             <Link
               key={post.slug}
-              href={`/blogs/${post.slug}`}
+              href={`/blogs/${post.slug}/`}
               className="group block rounded-2xl border border-muted bg-muted/20 hover:bg-muted/40 hover:border-blue-500/30 transition-all p-6 md:p-8"
             >
               <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mb-4">
@@ -91,7 +123,7 @@ export default function BlogsPage() {
                   {post.tag}
                 </span>
                 <span className="text-muted-foreground/40">•</span>
-                <time>{post.date}</time>
+                <time dateTime={post.dateTime}>{post.date}</time>
                 <span className="text-muted-foreground/40">•</span>
                 <span>{post.readTime}</span>
               </div>

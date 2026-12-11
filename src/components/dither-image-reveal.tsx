@@ -210,6 +210,7 @@ export function DitherReveal(props: DitherRevealProps) {
 
     let imgAspect = 1.5;
     const img = new Image();
+    img.decoding = "async";
     img.onload = () => {
       setReadyUrl(imgUrl);
       if (img.naturalHeight > 0)
@@ -249,7 +250,7 @@ export function DitherReveal(props: DitherRevealProps) {
     container.addEventListener("pointerleave", onLeave);
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas!.width = Math.max(1, Math.floor(container!.clientWidth * dpr));
       canvas!.height = Math.max(1, Math.floor(container!.clientHeight * dpr));
       gl!.viewport(0, 0, canvas!.width, canvas!.height);
@@ -258,24 +259,17 @@ export function DitherReveal(props: DitherRevealProps) {
     const ro = new ResizeObserver(resize);
     ro.observe(container);
 
-    const io = new IntersectionObserver(
-      ([entry]) => (inViewRef.current = entry.isIntersecting),
-      { threshold: 0.01 },
-    );
-    io.observe(container);
-
     const start = performance.now();
+    const c1 = hexToRgb(props.color1 ?? DEFAULTS.color1);
+    const c2 = hexToRgb(props.color2 ?? DEFAULTS.color2);
     let raf = 0;
     function render() {
-      raf = requestAnimationFrame(render);
-      const L = liveRef.current;
+      raf = 0;
       if (!inViewRef.current) return;
+      const L = liveRef.current;
 
       const now = performance.now();
       mouse.active += (mouse.target - mouse.active) * 0.08;
-      const c1 = hexToRgb(props.color1 ?? DEFAULTS.color1);
-      const c2 = hexToRgb(props.color2 ?? DEFAULTS.color2);
-
       gl!.uniform1f(uTime, (now - start) / 1000);
       gl!.uniform2f(uMouse, mouse.x, mouse.y);
       gl!.uniform1f(uMouseActive, mouse.entered ? mouse.active : 0);
@@ -296,11 +290,24 @@ export function DitherReveal(props: DitherRevealProps) {
       );
       gl!.uniform1f(uFit, L.fit);
       gl!.uniform1f(uFocusY, L.focusY);
-      gl!.drawArrays(gl!.TRIANGLES, 0, 3);
       gl!.uniform3f(uColor1, c1[0], c1[1], c1[2]);
       gl!.uniform3f(uColor2, c2[0], c2[1], c2[2]);
+      gl!.drawArrays(gl!.TRIANGLES, 0, 3);
+      raf = requestAnimationFrame(render);
     }
-    render();
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+        if (entry.isIntersecting && raf === 0) {
+          raf = requestAnimationFrame(render);
+        } else if (!entry.isIntersecting && raf !== 0) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      },
+      { threshold: 0.01 },
+    );
+    io.observe(container);
 
     return () => {
       cancelAnimationFrame(raf);
@@ -333,7 +340,7 @@ export function DitherReveal(props: DitherRevealProps) {
         alt={alt}
         priority
         fill
-        sizes="100%"
+        sizes="320px"
         style={{
           objectFit: fit,
           objectPosition: `50% ${focusY}%`,
