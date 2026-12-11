@@ -36,16 +36,16 @@ export function AboutMe({ id }: { id?: string }) {
       </p>
 
       <div className="grid grid-cols-3 text-center font-mono">
-        <div className="border-r border-t p-4">
-          <p className="text-4xl font-bold">Python</p>
+        <div className="min-w-0 border-r border-t p-2 sm:p-4">
+          <p className="text-xl font-bold sm:text-4xl">Python</p>
           <p className="text-sm text-foreground/50">Programming</p>
         </div>
-        <div className="p-4 border-t">
-          <p className="text-4xl font-bold">SQL</p>
+        <div className="min-w-0 border-t p-2 sm:p-4">
+          <p className="text-xl font-bold sm:text-4xl">SQL</p>
           <p className="text-sm text-foreground/50">Databases</p>
         </div>
-        <div className="p-4 border-l border-t">
-          <p className="text-4xl font-bold">Web</p>
+        <div className="min-w-0 border-l border-t p-2 sm:p-4">
+          <p className="text-xl font-bold sm:text-4xl">Web</p>
           <p className="text-sm text-foreground/50">Development</p>
         </div>
       </div>
