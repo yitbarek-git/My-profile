@@ -4,7 +4,7 @@ import Section from "@/components/section";
 import { SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Blog & Writing",
+  title: "Blog(Writing) & Videos",
   description:
     "Programming guides and practical notes by Yitbarek.K on software development, Python, C++, AI, digital skills, and learning.",
   alternates: {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: `${SITE_URL.replace(/\/$/, "")}/blogs/`,
-    title: "Blog & Writing | Yitbarek.K",
+    title: "Blog(Writing) & Videos | Yitbarek.K",
     description:
       "Programming guides and practical notes on software development, Python, C++, AI, and learning.",
   },
@@ -104,7 +104,7 @@ export default function BlogsPage() {
             Programming · Technology · Learning
           </p>
           <h1 className="font-mono text-4xl md:text-5xl font-medium tracking-tight">
-            Blog & Writing
+            📝 Blog(Writing) & Videos
           </h1>
           <p className="mt-5 text-lg md:text-xl text-foreground/70 leading-relaxed max-w-xl">
             I share practical guides and personal notes on programming, AI,

@@ -5,7 +5,7 @@ import { EXPERIENCE, TECH_STACK } from "@/data/experience";
 
 export default function ExperienceSection({ id }: { id?: string }) {
   return (
-    <Section id={id} sectionNumber={3} sectionTitle="Experience">
+    <Section id={id} sectionNumber={3} sectionTitle="💼 Experience">
       <div>
         <div className="relative ml-2 mt-2">
           <div className="absolute left-1.75 top-0 bottom-0 w-0.5 bg-primary/30" />
@@ -41,7 +41,7 @@ export default function ExperienceSection({ id }: { id?: string }) {
         </div>
 
         <div className="mt-8 border border-primary/20 p-4">
-          <p className="text-md text-foreground mb-4">Tech stack</p>
+          <p className="text-md text-foreground mb-4">🛠️ Tech stack</p>
           <div className="space-y-4">
             {TECH_STACK.map(({ category, items }) => (
               <div key={category}>

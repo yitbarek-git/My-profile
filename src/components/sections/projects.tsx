@@ -9,7 +9,7 @@ import { publicAsset } from "@/data/site";
 
 export default function ProjectsSection({ id }: { id?: string }) {
   return (
-    <Section id={id} sectionNumber={2} sectionTitle="Projects">
+    <Section id={id} sectionNumber={2} sectionTitle="🚀 Projects">
       <Deck>
         {PROJECTS.map((project) => (
           <Card

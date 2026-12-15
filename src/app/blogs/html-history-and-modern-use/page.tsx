@@ -36,7 +36,7 @@ export default function HTMLHistoryPage() {
             </p>
 
             <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              HTML: The Backbone of the Web
+              <span aria-hidden="true">🌐 </span>HTML: The Backbone of the Web
             </h1>
 
             <p className="mt-5 text-lg leading-relaxed text-foreground/70">

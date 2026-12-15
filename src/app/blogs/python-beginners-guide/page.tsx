@@ -36,7 +36,7 @@ export default function PythonBeginnersGuidePage() {
             </p>
 
             <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Python Programming: A Beginner&apos;s Guide
+              <span aria-hidden="true">🐍 </span>Python Programming: A Beginner&apos;s Guide
             </h1>
 
             <p className="mt-5 text-lg leading-relaxed text-foreground/70">

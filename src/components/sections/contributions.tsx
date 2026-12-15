@@ -12,7 +12,7 @@ export default function Contributions() {
   const { play } = useSound();
 
   return (
-    <Section id="github" sectionNumber={5} sectionTitle="GitHub Contributions">
+    <Section id="github" sectionNumber={5} sectionTitle="🌱 GitHub Contributions">
       <Link
         href={GITHUB_PROFILE}
         aria-label="View my GitHub profile"

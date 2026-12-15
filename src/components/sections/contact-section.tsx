@@ -38,7 +38,7 @@ const CONTACT_LINKS = [
 
 export default function ContactSection({ id }: { id?: string }) {
   return (
-    <Section id={id} sectionNumber={4} sectionTitle="Contact">
+    <Section id={id} sectionNumber={4} sectionTitle="📩 Contact">
       <p className="mb-6 max-w-xl text-xl font-mono sm:text-2xl">
         Have a development project or collaboration in mind? I&apos;d be glad
         to hear about it.

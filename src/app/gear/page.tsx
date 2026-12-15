@@ -64,7 +64,7 @@ export default function GearPage() {
     <main className="pb-16">
       <Section>
         <h1 className="mb-4 font-mono text-4xl font-bold tracking-tight sm:text-5xl">
-          My Gear
+          🖥️ My Gear
         </h1>
 
         <p className="mb-8 text-lg font-medium text-foreground/80 sm:text-xl">

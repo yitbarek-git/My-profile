@@ -10,7 +10,7 @@ import RollingLink from "./rolling-link";
 const links = [
   { href: "/#experience", label: "Experience" },
   { href: "/#projects", label: "Projects" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#contact", label: "📩 Contact" },
   { href: "/gear", label: "My Gear" },
   { href: "/blogs", label: "Blog & Writing" },
 ];

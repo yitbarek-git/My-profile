@@ -10,7 +10,7 @@ export default function ProjectsPage() {
     <main className="pb-16">
       <Section>
         <h1 className="mb-4 font-mono text-4xl font-medium">
-          Projects
+          🚀 Projects
         </h1>
 
         <p className="mb-4">

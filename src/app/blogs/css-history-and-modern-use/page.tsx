@@ -36,7 +36,7 @@ export default function CSSHistoryPage() {
             </p>
 
             <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              CSS: Styling the Modern Web
+              <span aria-hidden="true">🎨 </span>CSS: Styling the Modern Web
             </h1>
 
             <p className="mt-5 text-lg leading-relaxed text-foreground/70">

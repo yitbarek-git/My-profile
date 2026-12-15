@@ -36,7 +36,7 @@ export default function JavaScriptHistoryPage() {
             </p>
 
             <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              JavaScript: From a Simple Script to the Modern Web
+              <span aria-hidden="true">⚡ </span>JavaScript: From a Simple Script to the Modern Web
             </h1>
 
             <p className="mt-5 text-lg leading-relaxed text-foreground/70">

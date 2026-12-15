@@ -47,7 +47,7 @@ export default function BlogPostPage() {
           </p>
 
           <h1 className="max-w-3xl font-mono text-3xl font-medium leading-[1.15] tracking-tight sm:text-5xl">
-            {title}
+            <span aria-hidden="true">💡 </span>{title}
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg text-foreground/70 leading-relaxed">
