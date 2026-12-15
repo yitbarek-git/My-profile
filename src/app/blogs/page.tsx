@@ -19,46 +19,17 @@ export const metadata: Metadata = {
   },
 };
 
+
 const posts = [
   {
-    slug: "git-and-github-guide",
-    title: "Git and GitHub: A Practical Beginner's Guide",
+    slug: "use-ai-dont-get-used-by-ai",
+    title: "Use AI, Don’t Get Used by AI",
     description:
-      "Learn the everyday Git workflow and how GitHub supports remote repositories and collaboration.",
-    date: "Dec 11, 2026",
-    dateTime: "2026-12-11",
-    readTime: "9 min read",
-    tag: "Git · GitHub",
-  },
-  {
-    slug: "cpp-beginners-guide",
-    title: "C++ Programming: A Beginner's Guide",
-    description:
-      "A practical introduction to C++ fundamentals, functions, classes, and beginner project ideas, with three video lessons.",
-    date: "Dec 11, 2026",
-    dateTime: "2026-12-11",
-    readTime: "9 min read",
-    tag: "C++",
-  },
-  {
-    slug: "python-beginners-guide",
-    title: "Python Programming: A Beginner's Guide",
-    description:
-      "A beginner-friendly introduction to Python fundamentals, everyday uses, and a tutorial in Amharic.",
-    date: "Oct 29, 2026",
-    dateTime: "2026-10-29",
-    readTime: "8 min read",
-    tag: "Python · Amharic",
-  },
-  {
-    slug: "javascript-history-and-modern-use",
-    title: "JavaScript: From a Simple Script to the Modern Web",
-    description:
-      "A practical overview of JavaScript, from its early history to its role in modern web development.",
-    date: "Oct 25, 2026",
-    dateTime: "2026-10-25",
-    readTime: "9 min read",
-    tag: "JavaScript",
+      "A personal perspective on using AI as a learning and development aid while staying engaged in the work.",
+    date: "Oct 19, 2026",
+    dateTime: "2026-10-19",
+    readTime: "4 min read",
+    tag: "Perspective",
   },
   {
     slug: "html-history-and-modern-use",
@@ -81,16 +52,47 @@ const posts = [
     tag: "CSS",
   },
   {
-    slug: "use-ai-dont-get-used-by-ai",
-    title: "Use AI, Don’t Get Used by AI",
+    slug: "javascript-history-and-modern-use",
+    title: "JavaScript: From a Simple Script to the Modern Web",
     description:
-      "A personal perspective on using AI as a learning and development aid while staying engaged in the work.",
-    date: "Oct 19, 2026",
-    dateTime: "2026-10-19",
-    readTime: "4 min read",
-    tag: "Perspective",
+      "A practical overview of JavaScript, from its early history to its role in modern web development.",
+    date: "Oct 25, 2026",
+    dateTime: "2026-10-25",
+    readTime: "9 min read",
+    tag: "JavaScript",
+  },
+  {
+    slug: "python-beginners-guide",
+    title: "Python Programming: A Beginner's Guide",
+    description:
+      "A beginner-friendly introduction to Python fundamentals, everyday uses, and a tutorial in Amharic.",
+    date: "Oct 29, 2026",
+    dateTime: "2026-10-29",
+    readTime: "8 min read",
+    tag: "Python · Amharic",
+  },
+  {
+    slug: "cpp-beginners-guide",
+    title: "C++ Programming: A Beginner's Guide",
+    description:
+      "A practical introduction to C++ fundamentals, functions, classes, and beginner project ideas, with three video lessons.",
+    date: "Dec 11, 2026",
+    dateTime: "2026-12-11",
+    readTime: "9 min read",
+    tag: "C++",
+  },
+  {
+    slug: "git-and-github-guide",
+    title: "Git and GitHub: A Practical Beginner's Guide",
+    description:
+      "Learn the everyday Git workflow and how GitHub supports remote repositories and collaboration.",
+    date: "Dec 11, 2026",
+    dateTime: "2026-12-11",
+    readTime: "9 min read",
+    tag: "Git · GitHub",
   },
 ];
+
 
 export default function BlogsPage() {
   return (
