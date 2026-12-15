@@ -42,7 +42,7 @@ export default function MobileMenu({
     <div
       aria-label="Menu"
       aria-modal="true"
-      className="fixed inset-0 z-1000 sm:hidden"
+      className="fixed inset-0 z-1000 md:hidden"
       role="dialog"
     >
       <button
@@ -58,7 +58,7 @@ export default function MobileMenu({
             ref={closeButtonRef}
             type="button"
             aria-label="Close menu"
-            className="rounded p-2 transition-colors hover:bg-primary/15 hover:text-primary"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded p-2 transition-colors hover:bg-primary/15 hover:text-primary"
             onMouseEnter={() => play("hover")}
             onClick={() => {
               play("close");

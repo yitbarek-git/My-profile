@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import NextImage from "next/image";
+import { useReducedMotion } from "motion/react";
 
 const DITHER_INDEX: Record<string, number> = {
   bayer8: 0,
@@ -116,6 +117,7 @@ export function DitherReveal(props: DitherRevealProps) {
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const liveRef = useRef(S);
   const inViewRef = useRef(true);
@@ -125,6 +127,8 @@ export function DitherReveal(props: DitherRevealProps) {
   const [readyUrl, setReadyUrl] = useState<string | null>(null);
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
+
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
@@ -322,7 +326,7 @@ export function DitherReveal(props: DitherRevealProps) {
       gl.deleteBuffer(buffer);
       gl.deleteTexture(texture);
     };
-  }, [imgUrl, props.color1, props.color2]);
+  }, [imgUrl, props.color1, props.color2, shouldReduceMotion]);
 
   return (
     <div

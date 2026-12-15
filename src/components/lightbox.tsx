@@ -39,7 +39,7 @@ export default function Lightbox({
         ref={closeButtonRef}
         type="button"
         aria-label="Close lightbox"
-        className="absolute right-4 top-4 z-10 rounded p-2 text-white transition-colors hover:bg-white/15"
+        className="absolute right-4 top-4 z-10 flex min-h-11 min-w-11 items-center justify-center rounded p-2 text-white transition-colors hover:bg-white/15"
         onMouseEnter={() => play("hover")}
         onClick={(event) => {
           event.stopPropagation();
@@ -54,7 +54,7 @@ export default function Lightbox({
         <button
           type="button"
           aria-label="Previous screenshot"
-          className="absolute left-3 z-10 rounded p-2 text-white transition-colors hover:bg-white/15 sm:left-6"
+          className="absolute left-3 z-10 flex min-h-11 min-w-11 items-center justify-center rounded p-2 text-white transition-colors hover:bg-white/15 sm:left-6"
           onMouseEnter={() => play("hover")}
           onClick={(event) => {
             event.stopPropagation();
@@ -80,7 +80,7 @@ export default function Lightbox({
           <button
             type="button"
             aria-label="Next screenshot"
-            className="absolute right-3 z-10 rounded p-2 text-white transition-colors hover:bg-white/15 sm:right-6"
+            className="absolute right-3 z-10 flex min-h-11 min-w-11 items-center justify-center rounded p-2 text-white transition-colors hover:bg-white/15 sm:right-6"
             onMouseEnter={() => play("hover")}
             onClick={(event) => {
               event.stopPropagation();

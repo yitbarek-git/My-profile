@@ -42,7 +42,7 @@ export default function SocialActions({ title }: SocialActionsProps) {
         type="button"
         onClick={() => setLiked((previous) => !previous)}
         aria-pressed={liked}
-        className="rounded-full border px-4 py-2 text-sm transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
+        className="min-h-11 rounded-full border px-4 py-2 text-sm transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
       >
         {liked ? "♥ Liked" : "♡ Like"}
       </button>
@@ -50,7 +50,7 @@ export default function SocialActions({ title }: SocialActionsProps) {
       <button
         type="button"
         onClick={sharePost}
-        className="rounded-full border px-4 py-2 text-sm transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
+        className="min-h-11 rounded-full border px-4 py-2 text-sm transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
       >
         ↗ Share
       </button>
@@ -58,7 +58,7 @@ export default function SocialActions({ title }: SocialActionsProps) {
       <button
         type="button"
         onClick={copyLink}
-        className="rounded-full border px-4 py-2 text-sm transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
+        className="min-h-11 rounded-full border px-4 py-2 text-sm transition hover:bg-neutral-100 dark:hover:bg-neutral-800"
       >
         {copied ? "✓ Copied!" : "▢ Copy link"}
       </button>

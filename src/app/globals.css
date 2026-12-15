@@ -60,6 +60,16 @@ html {
 	scroll-behavior: smooth;
 }
 
+:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 4px;
+}
+
+.modal-viewport-height {
+	max-height: calc(100vh - 4rem);
+	max-height: calc(100dvh - 4rem);
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation-duration: 300ms;
@@ -85,6 +95,9 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
 
 	::view-transition-old(root),
 	::view-transition-new(root) {

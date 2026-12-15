@@ -7,7 +7,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 
 type Effect = { id: string; x: number; y: number };
 type Particle = Effect & { angle: number; distance: number };
@@ -53,6 +53,7 @@ export default function MouseEffects({
   children,
 }: Props) {
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
   const [rings, setRings] = useState<Effect[]>([]);
   const [bursts, setBursts] = useState<Effect[]>([]);
   const [particles, setParticles] = useState<Particle[]>([]);
@@ -61,6 +62,8 @@ export default function MouseEffects({
   const [snipers, setSnipers] = useState<Effect[]>([]);
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
+
     const handleClick = (e: MouseEvent) => {
       const wrapper = wrapperRef.current;
       if (!wrapper) return;
@@ -94,7 +97,7 @@ export default function MouseEffects({
 
     document.addEventListener("click", handleClick);
     return () => document.removeEventListener("click", handleClick);
-  }, [interactionMode, effectSize]);
+  }, [interactionMode, effectSize, shouldReduceMotion]);
 
   const svgContainerStyle = (x: number, y: number): CSSProperties => ({
     position: "absolute",

@@ -2,7 +2,7 @@
 
 import { Menu, Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useSound } from "./hooks/use-sound";
 import MobileMenu from "./mobile-menu";
 import RollingLink from "./rolling-link";
@@ -30,7 +30,7 @@ function ToggleButton({
   return (
     <button
       aria-label={ariaLabel}
-      className={`${className} rounded p-2 transition-colors hover:bg-primary/15 hover:text-primary`}
+      className={`${className} min-h-11 min-w-11 rounded p-2 transition-colors hover:bg-primary/15 hover:text-primary md:min-h-8 md:min-w-8`}
       onMouseEnter={() => play("hover")}
       onClick={onClick}
       type="button"
@@ -113,7 +113,7 @@ function MenuButton({ onClick }: { onClick: () => void }) {
   const { play } = useSound();
   return (
     <ToggleButton
-      className="block sm:hidden"
+      className="block md:hidden"
       onClick={() => {
         play("open");
         onClick();
@@ -126,46 +126,29 @@ function MenuButton({ onClick }: { onClick: () => void }) {
 }
 
 export default function Navbar() {
-  const [visible, setVisible] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-  const previousScrollY = useRef(0);
-
-  useEffect(() => {
-    function handleScroll() {
-      const currentScrollY = window.scrollY;
-      const scrollingUp = currentScrollY < previousScrollY.current;
-
-      setVisible(currentScrollY < 80 || scrollingUp);
-      previousScrollY.current = currentScrollY;
-    }
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
     <>
       <nav
-        className={`container sticky font-mono top-4 z-999 flex items-center justify-between rounded border border-foreground/15 bg-background/90 px-4 py-3 backdrop-blur transition-transform duration-300 sm:top-6 ${visible ? "translate-y-0" : "-translate-y-[calc(100%+1.5rem)]"}`}
+        className="container w-[calc(100%-2rem)] max-w-none sticky font-mono top-2 z-999 flex items-center justify-between rounded border border-foreground/15 bg-background/90 px-4 py-3 backdrop-blur"
       >
         <RollingLink className="font-bold tracking-tight" href="/">
         Yitbarek.K
         </RollingLink>
 
-        <div className="flex items-center gap-4 sm:gap-6 ">
-          <div className="hidden sm:flex items-center gap-3 text-sm sm:gap-5">
-            {links.map((link) => (
-              <RollingLink href={link.href} key={link.href}>
-                {link.label}
-              </RollingLink>
-            ))}
-          </div>
+        <div className="hidden flex-1 items-center justify-center gap-3 text-sm md:flex md:gap-4 lg:gap-5">
+          {links.map((link) => (
+            <RollingLink href={link.href} key={link.href}>
+              {link.label}
+            </RollingLink>
+          ))}
+        </div>
 
-          <div className="flex items-center gap-1 border-l border-foreground/15 pl-3">
-            <MenuButton onClick={() => setMenuOpen(true)} />
-            <ThemeToggleButton />
-            <SoundToggleButton />
-          </div>
+        <div className="flex items-center gap-1 border-l border-foreground/15 pl-3">
+          <MenuButton onClick={() => setMenuOpen(true)} />
+          <ThemeToggleButton />
+          <SoundToggleButton />
         </div>
       </nav>
 

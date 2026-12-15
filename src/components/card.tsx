@@ -25,7 +25,7 @@ export default function Card({ src, alt, href, children }: CardProps) {
           alt={alt}
           width={1280}
           height={720}
-          className="aspect-video object-cover"
+          className="block aspect-video w-full object-cover"
         />
       </div>
       {children && <div className="px-4 pb-4">{children}</div>}

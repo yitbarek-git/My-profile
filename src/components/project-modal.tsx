@@ -83,7 +83,7 @@ export default function ProjectModal({
         }}
       />
       <div className="absolute inset-0 overflow-hidden px-4 py-8 sm:px-6">
-        <div className="mx-auto max-h-[calc(100dvh-4rem)] w-full max-w-2xl animate-fade-in overflow-y-auto rounded border border-foreground/15 bg-card p-5 shadow-lg overscroll-contain sm:p-6">
+        <div className="modal-viewport-height mx-auto w-full max-w-2xl animate-fade-in overflow-y-auto rounded border border-foreground/15 bg-card p-5 shadow-lg overscroll-contain sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="font-mono text-2xl font-bold">{project.name}</h2>
@@ -104,7 +104,7 @@ export default function ProjectModal({
               ref={closeButtonRef}
               type="button"
               aria-label="Close project"
-              className="rounded p-2 transition-colors hover:bg-primary/15 hover:text-primary"
+              className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded p-2 transition-colors hover:bg-primary/15 hover:text-primary"
               onMouseEnter={() => play("hover")}
               onClick={() => {
                 play("close");

@@ -38,7 +38,7 @@ export const TECH_STACK: { category: TechCategory; items: string[] }[] = [
 export const EXPERIENCE: Job[] = [
   {
     role: "Full-stack Developer",
-    company: "Personal Projects",
+    company: "Personal Projects/ School Projects / Local Clients ",
     date: "Ongoing",
     description: [
       "Build personal web applications, developing features across the frontend and backend.",

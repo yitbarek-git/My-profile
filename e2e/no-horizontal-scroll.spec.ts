@@ -1,10 +1,28 @@
 import { test, expect } from "@playwright/test";
 
-const routes = ["/", "/projects", "/gear"];
+const routes = [
+	"/",
+	"/projects",
+	"/gear",
+	"/blogs",
+	"/blogs/cpp-beginners-guide",
+	"/blogs/css-history-and-modern-use",
+	"/blogs/git-and-github-guide",
+	"/blogs/html-history-and-modern-use",
+	"/blogs/javascript-history-and-modern-use",
+	"/blogs/python-beginners-guide",
+	"/blogs/use-ai-dont-get-used-by-ai",
+];
 
 const viewports = [
-	{ name: "desktop", size: { width: 1280, height: 720 } },
+	{ name: "small-mobile", size: { width: 320, height: 640 } },
 	{ name: "mobile", size: { width: 390, height: 844 } },
+	{ name: "mobile-landscape", size: { width: 844, height: 390 } },
+	{ name: "small-tablet", size: { width: 640, height: 960 } },
+	{ name: "tablet-portrait", size: { width: 768, height: 1024 } },
+	{ name: "tablet-landscape", size: { width: 1024, height: 768 } },
+	{ name: "desktop", size: { width: 1440, height: 900 } },
+	{ name: "ultrawide", size: { width: 1920, height: 1080 } },
 ];
 
 for (const path of routes) {

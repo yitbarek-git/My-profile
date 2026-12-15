@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 const ITEMS = [
   "junior full-stack developer",
@@ -13,6 +13,20 @@ const ITEMS = [
 ];
 
 export default function MarqueeSection() {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return (
+      <div className="container mt-12 flex flex-wrap gap-x-8 gap-y-2 border-y py-3 select-none">
+        {ITEMS.map((item) => (
+          <span key={item} className="text-sm">
+            {item}
+          </span>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="container mt-12 overflow-hidden border-y select-none">
       <motion.div

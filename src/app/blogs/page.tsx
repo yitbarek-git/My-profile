@@ -65,7 +65,7 @@ const posts = [
     slug: "python-beginners-guide",
     title: "Python Programming: A Beginner's Guide",
     description:
-      "A beginner-friendly introduction to Python fundamentals, everyday uses, and a tutorial in Amharic.",
+      "A beginner-friendly introduction to Python fundamentals, everyday uses, and a` tutorial in Amharic.",
     date: "Oct 29, 2026",
     dateTime: "2026-10-29",
     readTime: "8 min read",
@@ -104,7 +104,7 @@ export default function BlogsPage() {
             Programming · Technology · Learning
           </p>
           <h1 className="font-mono text-4xl md:text-5xl font-medium tracking-tight">
-            📝 Blog(Writing) & Videos
+            Blog(Writing) & Videos
           </h1>
           <p className="mt-5 text-lg md:text-xl text-foreground/70 leading-relaxed max-w-xl">
             I share practical guides and personal notes on programming, AI,
