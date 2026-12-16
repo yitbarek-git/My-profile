@@ -22,16 +22,6 @@ export const metadata: Metadata = {
 
 const posts = [
   {
-    slug: "use-ai-dont-get-used-by-ai",
-    title: "Use AI, Don’t Get Used by AI",
-    description:
-      "A personal perspective on using AI as a learning and development aid while staying engaged in the work.",
-    date: "Oct 19, 2026",
-    dateTime: "2026-10-19",
-    readTime: "4 min read",
-    tag: "Perspective",
-  },
-  {
     slug: "html-history-and-modern-use",
     title: "HTML: The Backbone of the Web",
     description:
@@ -90,6 +80,16 @@ const posts = [
     dateTime: "2026-12-11",
     readTime: "9 min read",
     tag: "Git · GitHub",
+  },
+  {
+    slug: "use-ai-dont-get-used-by-ai",
+    title: "Use AI, Don’t Get Used by AI",
+    description:
+      "A personal perspective on using AI as a learning and development aid while staying engaged in the work.",
+    date: "Oct 19, 2026",
+    dateTime: "2026-10-19",
+    readTime: "4 min read",
+    tag: "Perspective",
   },
 ];
 
